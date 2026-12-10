@@ -36,3 +36,41 @@ body { background:#101319; font-family:system-ui,sans-serif; }
 .reaction-arena.waiting { background:radial-gradient(ellipse,#344357,#1a2332); }
 .reaction-arena.go { background:radial-gradient(ellipse,#31855d,#19553b); }
 .reaction-arena.result { background:radial-gradient(ellipse,#376689,#223955); }
+#screen-home { --yellow:#f7ad72; background:#100f19; }
+#screen-home .ott-topbar { background:#181525; border-color:#413952; }
+#screen-home .ott-hero { background-color:#1c1730; border-color:#514666; }
+#screen-home .ott-card, .new-arcade-tile { background:#211c30; border-color:#423951; }
+.arcade-accent, .arcade-favorite { color:#f7ad72; }
+.library-jump { display:inline-block; margin:12px 0 0 12px; color:#ffd5b4; font-weight:700; }
+.community-arcade { scroll-margin-top:90px; padding:24px 0 48px; }
+.library-heading, .library-controls { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; }
+.library-heading h2 { font:800 clamp(1.5rem,4vw,2.5rem)/1.1 system-ui; letter-spacing:-.045em; }
+.library-heading a { color:#ffd5b4; }
+.library-controls { justify-content:flex-start; margin:18px 0; }
+.library-controls label { flex:1 1 180px; display:grid; gap:6px; max-width:480px; font-size:.85rem; }
+.library-controls input, .library-controls select { min-height:44px; background:#211c30; color:#fff; border:1px solid #5b4e6c; border-radius:8px; padding:8px 12px; font:inherit; }
+.library-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,205px),1fr)); gap:12px; margin:16px 0; }
+.library-game { display:grid; align-content:start; gap:8px; padding:18px; color:#f8f3ff; text-decoration:none; border:1px solid #443952; border-top:3px solid var(--game-accent); border-radius:12px; background:#211c30; }
+.library-game:hover, .library-game:focus-visible { background:#30263f; outline:2px solid #f7ad72; outline-offset:2px; }
+.library-game small { color:#ffd5b4; }
+.library-game span, .community-arcade [role=status] { color:#cabfd8; font-size:.88rem; }
+#screen-home .ott-hero { min-height:210px; margin-bottom:12px; }
+#screen-home .ott-hero__content { padding-block:18px; }
+#screen-home .ott-hero__title { font-size:clamp(1.65rem,4.5vw,3.1rem); }
+#screen-home .ott-row { margin-block:10px; }
+#screen-home .ott-row__title { margin-bottom:7px; }
+.new-arcade, .community-arcade { padding-block:15px; }
+.new-arcade-grid, .library-grid { gap:8px; }
+.tile-symbol { min-height:56px; font-size:2rem; }
+.library-heading, .library-controls, .library-sources { gap:10px; }
+.library-sources { display:flex; flex-wrap:wrap; font-size:.85rem; }
+.library-controls { margin:10px 0; }
+.library-grid { grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr)); margin:9px 0; }
+.library-game { gap:4px; padding:10px 11px; }
+.library-game span { font-size:.78rem; line-height:1.35; }
+@media(max-width:600px) {
+  #screen-home .ott-hero { min-height:180px; }
+  .library-controls label { flex-basis:120px; }
+  .library-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .library-game { overflow-wrap:anywhere; }
+}

@@ -1,3 +1,5 @@
+import { createCommunityArcade } from './community-arcade.js';
+
 // Local profile and synthesized, opt-in arcade audio. No network required.
 const key = 'social-games.profile.v2';
 let profile;
@@ -33,6 +35,17 @@ export function initArcadeV2() {
     a.append(art,label,genre); a.addEventListener('click',()=>{ profile.visits[slug]=(profile.visits[slug]||0)+1; save(); tone('play'); }); grid.append(a);
   }
   document.querySelector('.ott-rows').append(section);
+  const community = createCommunityArcade(slug => {
+    profile.visits[slug] = (profile.visits[slug] || 0) + 1;
+    save();
+    tone('play');
+  });
+  section.before(community);
+  const browse = document.createElement('a');
+  browse.className = 'library-jump';
+  browse.href = '#community-arcade';
+  browse.textContent = 'Browse community games';
+  document.querySelector('.ott-hero__content').append(browse);
   const bar = document.querySelector('.ott-topbar__center');
   bar.replaceChildren();
   const id = document.createElement('span'); id.className = 'arcade-id'; id.textContent = `PLAYER ${profile.id.slice(0, 8).toUpperCase()}`;
