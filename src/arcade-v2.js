@@ -26,7 +26,7 @@ function tone(kind) {
 }
 export function initArcadeV2() {
   const policeChaseUrl = 'https://police-chase-dx.vercel.app/';
-  const editions = [['snake','Snake','Arcade','▦'],['breakout','Brick breaker','Arcade','▤'],['memory','Memory','Puzzle','◈'],['lights-out','Lights Out','Logic','✳'],['mini-sudoku','Mini Sudoku','Logic','▥'],['slide-15','Slide 15','Puzzle','▧'],['minesweeper','Minesweeper','Logic','✦'],['sokoban','Warehouse','Puzzle','▣'] ,['night-shift','Night Shift Rally','Racing','⟐'], ['police-chase-dx','Police Chase DX','Racing','◆',policeChaseUrl]];
+  const editions = [['snake','Snake','Arcade','▦'],['breakout','Brick breaker','Arcade','▤'],['memory','Memory','Puzzle','◈'],['lights-out','Lights Out','Logic','✳'],['mini-sudoku','Mini Sudoku','Logic','▥'],['slide-15','Slide 15','Puzzle','▧'],['minesweeper','Minesweeper','Logic','✦'],['sokoban','Warehouse','Puzzle','▣'] ,['night-shift','Night Shift Rally','Racing','⟐'], ['police-chase-dx','Police Chase DX','Racing','◆',policeChaseUrl], ['reaction-duel','Reaction Duel','Local multiplayer','⚡'], ['parking-master','Parking Master','Racing','▥']];
   let refreshDiscovery = () => {};
   function recordPlay(slug) {
     profile.visits[slug] = (profile.visits[slug] || 0) + 1;

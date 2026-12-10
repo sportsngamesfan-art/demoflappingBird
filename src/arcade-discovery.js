@@ -55,7 +55,7 @@ export function installDiscovery({ profile, save, games, cabinet, catalog, selec
         });
       };
       const genre = document.createElement('small');
-      genre.textContent = game.genre + ' · Solo';
+      genre.textContent = game.genre === 'Local multiplayer' ? '2 players · Same device' : game.genre + ' · Solo';
       card.append(title, favorite, genre);
       grid.append(card);
     }
@@ -67,7 +67,7 @@ export function installDiscovery({ profile, save, games, cabinet, catalog, selec
     const popular = [...list.keys()].filter(id => profile.visits[id])
       .sort((a, b) => profile.visits[b] - profile.visits[a]);
     fill('continue', recent.slice(0, 1));
-    fill('featured', ['police-chase-dx', 'night-shift', 'snake']);
+    fill('featured', ['police-chase-dx', 'night-shift', 'reaction-duel', 'parking-master']);
     fill('popular', popular.slice(0, 4));
     fill('recent', recent.slice(1, 5));
     fill('favorites', profile.favorites.filter(id => list.has(id)));

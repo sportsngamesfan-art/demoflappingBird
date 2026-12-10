@@ -59,6 +59,7 @@ export function createRadarCabinet(editions, playSound, recordPlay) {
     standby.hidden = false;
     active = null;
     cabinet.classList.remove('is-playing');
+    cabinet.classList.remove('native-controls');
     document.getElementById('screen-home').classList.remove('arcade-immersive');
   }
   function choose(game) {
@@ -127,6 +128,7 @@ export function createRadarCabinet(editions, playSound, recordPlay) {
     }
     screen.append(toolbar, frame, fallback);
     cabinet.classList.add('is-playing');
+    if (['reaction-duel', 'parking-master'].includes(selected.slug)) cabinet.classList.add('native-controls');
     document.getElementById('screen-home').classList.add('arcade-immersive');
     standby.hidden = true;
     screen.hidden = false;

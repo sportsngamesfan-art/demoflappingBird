@@ -219,3 +219,6 @@ body { background:#101319; font-family:system-ui,sans-serif; }
 .screen:is(#screen-game,#screen-shooter-game,#screen-pacman-game,#screen-chess-game,#screen-reaction-game) { max-width:100%; min-width:0; overflow-x:hidden; overscroll-behavior:contain; }
 #screen-game canvas,#screen-shooter-game canvas,#screen-pacman-game canvas,#screen-chess-game canvas { max-width:100%; height:auto; }
 @media(min-width:768px) { .arcade-bottom { grid-template-columns:repeat(5,minmax(100px,140px)); justify-content:center; } }
+
+.radar-cabinet.native-controls .radar-deck { display:none; }
+.radar-cabinet.native-controls .radar-game iframe { height:max(240px,calc(100dvh - 110px - env(safe-area-inset-bottom))); }
