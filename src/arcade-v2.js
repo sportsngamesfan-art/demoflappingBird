@@ -1,3 +1,4 @@
+import { installDiscovery } from './arcade-discovery.js';
 import { createRadarCabinet } from './radar-cabinet.js';
 import { createCommunityArcade } from './community-arcade.js';
 
@@ -26,7 +27,15 @@ function tone(kind) {
 export function initArcadeV2() {
   const policeChaseUrl = 'https://police-chase-dx.vercel.app/';
   const editions = [['snake','Snake','Arcade','▦'],['breakout','Brick breaker','Arcade','▤'],['memory','Memory','Puzzle','◈'],['lights-out','Lights Out','Logic','✳'],['mini-sudoku','Mini Sudoku','Logic','▥'],['slide-15','Slide 15','Puzzle','▧'],['minesweeper','Minesweeper','Logic','✦'],['sokoban','Warehouse','Puzzle','▣'] ,['night-shift','Night Shift Rally','Racing','⟐'], ['police-chase-dx','Police Chase DX','Racing','◆',policeChaseUrl]];
-  const { cabinet, selectCommunity, selectGame } = createRadarCabinet(editions, tone);
+  let refreshDiscovery = () => {};
+  function recordPlay(slug) {
+    profile.visits[slug] = (profile.visits[slug] || 0) + 1;
+    profile.recentPlays ||= {};
+    profile.recentPlays[slug] = Date.now();
+    save();
+    refreshDiscovery();
+  }
+  const { cabinet, selectCommunity, selectGame } = createRadarCabinet(editions, tone, recordPlay);
   document.querySelector('.ott-hero').before(cabinet);
   const section = document.createElement('section'); section.className = 'new-arcade';
   const heading = document.createElement('h2'); heading.textContent = 'The classics collection'; section.append(heading);
@@ -36,7 +45,7 @@ export function initArcadeV2() {
     const art = document.createElement('span'); art.className = 'tile-symbol'; art.textContent = symbol;
     const label = document.createElement('strong'); label.textContent = name;
     const genre = document.createElement('small'); genre.textContent = externalUrl ? type : `${type} / LOCAL`;
-    a.append(art,label,genre); a.addEventListener('click',event=>{ if (externalUrl && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) { event.preventDefault(); selectGame(name); } profile.visits[slug]=(profile.visits[slug]||0)+1; save(); tone('play'); }); grid.append(a);
+    a.append(art,label,genre); a.addEventListener('click',event=>{ if (externalUrl && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) { event.preventDefault(); selectGame(name); } else recordPlay(slug); tone('play'); }); grid.append(a);
   }
   document.querySelector('.ott-rows').append(section);
   const community = createCommunityArcade((slug, game) => {
@@ -46,6 +55,7 @@ export function initArcadeV2() {
     tone('play');
   });
   section.after(community);
+  refreshDiscovery = installDiscovery({ profile, save, games: editions, cabinet, catalog: community, selectGame });
   const browse = document.createElement('a');
   browse.className = 'library-jump';
   browse.href = '#community-arcade';

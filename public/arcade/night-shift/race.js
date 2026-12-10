@@ -13,6 +13,11 @@ let spawn = 0, cooldown = 0, damage = 0, rivals = [], mode = 'ready';
 let previous;
 
 function control(key) {
+  if (key === ' ' && mode === 'paused') {
+    mode = 'running';
+    previous = undefined;
+    return;
+  }
   if (key === ' ') {
     if (mode !== 'running') {
       lane = 1;
@@ -35,6 +40,12 @@ document.addEventListener('keydown', event => {
   if ((event.isTrusted && event.target.closest?.('button,a')) || !['ArrowLeft', 'ArrowRight', ' '].includes(event.key)) return;
   event.preventDefault();
   if (!event.repeat) control(event.key);
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && mode === 'running') {
+    mode = 'paused';
+    status.textContent = 'Paused · Press Start to resume.';
+  }
 });
 document.querySelectorAll('[data-key]').forEach(button => {
   button.addEventListener('click', () => control(button.dataset.key));

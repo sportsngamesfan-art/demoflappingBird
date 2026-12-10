@@ -12,6 +12,12 @@ const HOME_SCREENS = new Set([
 ]);
 
 export function initNav() {
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && _currentGame?.pause && GAME_SCREENS.has(_currentScreen)) {
+      _pauseCurrentGame();
+      document.getElementById('exit-modal').classList.remove('hidden');
+    }
+  });
   document.getElementById('nav-btn-home').addEventListener('click', () => {
     import('./core/shared.js').then(({ showScreen }) => showScreen('screen-home'));
   });

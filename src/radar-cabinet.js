@@ -1,7 +1,7 @@
 const creditKey = 'social-games.cabinet.credits';
 const initialGame = { name: 'Snake', url: '/arcade/snake/index.html', local: true };
 
-export function createRadarCabinet(editions, playSound) {
+export function createRadarCabinet(editions, playSound, recordPlay) {
   let selected = initialGame;
   let active = null;
   let credits = 3;
@@ -42,7 +42,7 @@ export function createRadarCabinet(editions, playSound) {
   const standby = cabinet.querySelector('.radar-standby');
   const screen = cabinet.querySelector('.radar-game');
   const select = cabinet.querySelector('select');
-  const games = editions.map(([slug, name, , , externalUrl]) => ({ name, url: externalUrl || `/arcade/${slug}/index.html`, local: !externalUrl, standalone: Boolean(externalUrl) }));
+  const games = editions.map(([slug, name, , , externalUrl]) => ({ slug, name, url: externalUrl || `/arcade/${slug}/index.html`, local: !externalUrl, standalone: Boolean(externalUrl) }));
   const communityOption = new Option('', 'community');
   communityOption.hidden = true;
   games.forEach((game, index) => select.add(new Option(game.name, String(index))));
@@ -58,6 +58,8 @@ export function createRadarCabinet(editions, playSound) {
     screen.hidden = true;
     standby.hidden = false;
     active = null;
+    cabinet.classList.remove('is-playing');
+    document.getElementById('screen-home').classList.remove('arcade-immersive');
   }
   function choose(game) {
     close();
@@ -84,6 +86,7 @@ export function createRadarCabinet(editions, playSound) {
     }
     credits--;
     updateCredits();
+    if (selected.slug) recordPlay(selected.slug);
     if (selected.standalone) {
       window.open(selected.url, '_blank', 'noopener');
       status.replaceChildren('Launched in a new tab. ');
@@ -106,7 +109,25 @@ export function createRadarCabinet(editions, playSound) {
     fallback.target = '_blank';
     fallback.rel = 'noopener';
     fallback.textContent = 'Open game in its own tab';
-    screen.append(frame, fallback);
+    const toolbar = document.createElement('div');
+    toolbar.className = 'arcade-player-tools';
+    const title = document.createElement('strong');
+    title.textContent = selected.name;
+    toolbar.append(title);
+    for (const [label, run] of [
+      ['Restart', () => { frame.src = active.url; }],
+      ['Fullscreen', () => { if (document.fullscreenElement) document.exitFullscreen()?.catch(() => {}); else cabinet.requestFullscreen?.()?.catch(() => {}); }],
+      ['Exit', close]
+    ]) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = label;
+      button.onclick = run;
+      if (label !== 'Fullscreen' || document.fullscreenEnabled) toolbar.append(button);
+    }
+    screen.append(toolbar, frame, fallback);
+    cabinet.classList.add('is-playing');
+    document.getElementById('screen-home').classList.add('arcade-immersive');
     standby.hidden = true;
     screen.hidden = false;
     playSound('play');
