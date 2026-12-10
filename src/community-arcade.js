@@ -6,7 +6,7 @@ export function createCommunityArcade(onPlay) {
   section.id = 'community-arcade';
   section.innerHTML = `
     <header class="library-heading"><h2>Community arcade</h2>
-      <div class="library-sources"><a href="https://github.com/sausi-7/games">Games Hub</a><a href="https://github.com/js13kGames/games">JS13K</a></div></header>
+      <div class="library-sources"><a href="https://github.com/sausi-7/games">Games Hub</a><a href="https://github.com/js13kGames/games">JS13K</a><a href="https://github.com/duysqubix/web-arcade">Web Arcade</a></div></header>
     <div class="library-controls">
       <label>Search games <input type="search" placeholder="Title or keyword"></label>
       <label>Category <select><option value="">All categories</option></select></label>
@@ -32,7 +32,9 @@ export function createCommunityArcade(onPlay) {
       const link = document.createElement('a');
       link.href = game.category === 'js13k'
         ? 'https://js13kgames.com/games/' + game.path
-        : 'https://sausi-7.github.io/games/' + game.path;
+        : (game.category === 'web-arcade'
+          ? 'https://duysqubix.github.io/web-arcade/'
+          : 'https://sausi-7.github.io/games/') + game.path;
       link.target = '_blank';
       link.rel = 'noopener';
       link.className = 'library-game';
@@ -43,7 +45,8 @@ export function createCommunityArcade(onPlay) {
       title.textContent = game.name;
       const description = document.createElement('span');
       description.textContent = game.description;
-      link.append(label, title, description);
+      link.append(label, title);
+      if (game.description) link.append(description);
       link.addEventListener('click', event => {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
