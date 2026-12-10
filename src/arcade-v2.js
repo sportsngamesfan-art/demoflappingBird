@@ -24,7 +24,7 @@ function tone(kind) {
   } catch { /* audio unavailable */ }
 }
 export function initArcadeV2() {
-  const editions = [['snake','Snake','Arcade','▦'],['breakout','Brick breaker','Arcade','▤'],['memory','Memory','Puzzle','◈'],['lights-out','Lights Out','Logic','✳'],['mini-sudoku','Mini Sudoku','Logic','▥'],['slide-15','Slide 15','Puzzle','▧'],['minesweeper','Minesweeper','Logic','✦'],['sokoban','Warehouse','Puzzle','▣']];
+  const editions = [['snake','Snake','Arcade','▦'],['breakout','Brick breaker','Arcade','▤'],['memory','Memory','Puzzle','◈'],['lights-out','Lights Out','Logic','✳'],['mini-sudoku','Mini Sudoku','Logic','▥'],['slide-15','Slide 15','Puzzle','▧'],['minesweeper','Minesweeper','Logic','✦'],['sokoban','Warehouse','Puzzle','▣'] ,['night-shift','Night Shift Rally','Racing','⟐']];
   const { cabinet, selectCommunity } = createRadarCabinet(editions, tone);
   document.querySelector('.ott-hero').before(cabinet);
   const section = document.createElement('section'); section.className = 'new-arcade';

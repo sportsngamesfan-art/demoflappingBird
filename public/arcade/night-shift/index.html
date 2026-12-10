@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Night Shift Rally</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#071410;color:#dcffe9;font:500 14px system-ui}
+main{max-width:440px;margin:auto;padding:8px}header,nav{display:flex;justify-content:space-between;align-items:center;gap:8px}
+h1{font-size:1rem;margin:4px 0;color:#7fffa9}canvas{display:block;width:100%;height:min(62dvh,400px);margin:6px 0;border:1px solid #34654c;border-radius:8px;background:#081710}
+button{min-height:44px;flex:1;color:#e4ffee;background:#19382a;border:1px solid #4b8f66;border-radius:6px;font:inherit;touch-action:manipulation}
+p{margin:4px 0;color:#b6d9c3}a{color:#9affb8}
+</style>
+<main>
+<header><h1>Night Shift Rally</h1><span id="speed"></span><span id="best"></span></header>
+<canvas width="360" height="360" aria-label="Three-lane night racing track"></canvas>
+<p id="status" role="status">Finish 2 km before time runs out.</p>
+<nav aria-label="Race controls"><button data-key="ArrowLeft">◀ Left</button><button data-key=" ">Start / Boost</button><button data-key="ArrowRight">Right ▶</button></nav>
+<p>Arrow keys to steer · Space to start or boost · <a href="/" target="_top">Arcade</a></p>
+</main>
+<script type="module" src="./race.js"></script>
+</html>
