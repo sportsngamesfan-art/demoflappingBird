@@ -42,7 +42,7 @@ export function createRadarCabinet(editions, playSound) {
   const standby = cabinet.querySelector('.radar-standby');
   const screen = cabinet.querySelector('.radar-game');
   const select = cabinet.querySelector('select');
-  const games = editions.map(([slug, name]) => ({ name, url: `/arcade/${slug}/index.html`, local: true }));
+  const games = editions.map(([slug, name, , , externalUrl]) => ({ name, url: externalUrl || `/arcade/${slug}/index.html`, local: !externalUrl, standalone: Boolean(externalUrl) }));
   const communityOption = new Option('', 'community');
   communityOption.hidden = true;
   games.forEach((game, index) => select.add(new Option(game.name, String(index))));
@@ -84,6 +84,18 @@ export function createRadarCabinet(editions, playSound) {
     }
     credits--;
     updateCredits();
+    if (selected.standalone) {
+      window.open(selected.url, '_blank', 'noopener');
+      status.replaceChildren('Launched in a new tab. ');
+      const link = document.createElement('a');
+      link.href = selected.url;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.textContent = 'Open Police Chase DX';
+      status.append(link);
+      playSound('play');
+      return;
+    }
     active = selected;
     const frame = document.createElement('iframe');
     frame.title = selected.name;
@@ -130,6 +142,11 @@ export function createRadarCabinet(editions, playSound) {
   updateCredits();
   return {
     cabinet,
+    selectGame(name) {
+      choose(games.find(game => game.name === name));
+      cabinet.scrollIntoView({ block: 'start' });
+      cabinet.querySelector('[data-action=start]').focus({ preventScroll: true });
+    },
     selectCommunity(game) {
       communityGame = game;
       choose(game);

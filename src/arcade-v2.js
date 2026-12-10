@@ -24,18 +24,19 @@ function tone(kind) {
   } catch { /* audio unavailable */ }
 }
 export function initArcadeV2() {
-  const editions = [['snake','Snake','Arcade','▦'],['breakout','Brick breaker','Arcade','▤'],['memory','Memory','Puzzle','◈'],['lights-out','Lights Out','Logic','✳'],['mini-sudoku','Mini Sudoku','Logic','▥'],['slide-15','Slide 15','Puzzle','▧'],['minesweeper','Minesweeper','Logic','✦'],['sokoban','Warehouse','Puzzle','▣'] ,['night-shift','Night Shift Rally','Racing','⟐']];
-  const { cabinet, selectCommunity } = createRadarCabinet(editions, tone);
+  const policeChaseUrl = 'https://police-chase-dx.vercel.app/';
+  const editions = [['snake','Snake','Arcade','▦'],['breakout','Brick breaker','Arcade','▤'],['memory','Memory','Puzzle','◈'],['lights-out','Lights Out','Logic','✳'],['mini-sudoku','Mini Sudoku','Logic','▥'],['slide-15','Slide 15','Puzzle','▧'],['minesweeper','Minesweeper','Logic','✦'],['sokoban','Warehouse','Puzzle','▣'] ,['night-shift','Night Shift Rally','Racing','⟐'], ['police-chase-dx','Police Chase DX','Racing','◆',policeChaseUrl]];
+  const { cabinet, selectCommunity, selectGame } = createRadarCabinet(editions, tone);
   document.querySelector('.ott-hero').before(cabinet);
   const section = document.createElement('section'); section.className = 'new-arcade';
   const heading = document.createElement('h2'); heading.textContent = 'The classics collection'; section.append(heading);
   const grid = document.createElement('div'); grid.className = 'new-arcade-grid'; section.append(grid);
-  for (const [slug,name,type,symbol] of editions) {
-    const a = document.createElement('a'); a.className = 'new-arcade-tile'; a.href = `/arcade/${slug}/index.html`; a.dataset.kind = type;
+  for (const [slug,name,type,symbol,externalUrl] of editions) {
+    const a = document.createElement('a'); a.className = 'new-arcade-tile'; a.href = externalUrl || `/arcade/${slug}/index.html`; a.dataset.kind = type;
     const art = document.createElement('span'); art.className = 'tile-symbol'; art.textContent = symbol;
     const label = document.createElement('strong'); label.textContent = name;
-    const genre = document.createElement('small'); genre.textContent = `${type} / LOCAL`;
-    a.append(art,label,genre); a.addEventListener('click',()=>{ profile.visits[slug]=(profile.visits[slug]||0)+1; save(); tone('play'); }); grid.append(a);
+    const genre = document.createElement('small'); genre.textContent = externalUrl ? type : `${type} / LOCAL`;
+    a.append(art,label,genre); a.addEventListener('click',event=>{ if (externalUrl && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) { event.preventDefault(); selectGame(name); } profile.visits[slug]=(profile.visits[slug]||0)+1; save(); tone('play'); }); grid.append(a);
   }
   document.querySelector('.ott-rows').append(section);
   const community = createCommunityArcade((slug, game) => {
@@ -44,7 +45,7 @@ export function initArcadeV2() {
     save();
     tone('play');
   });
-  section.before(community);
+  section.after(community);
   const browse = document.createElement('a');
   browse.className = 'library-jump';
   browse.href = '#community-arcade';
