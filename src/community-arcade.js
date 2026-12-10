@@ -44,7 +44,15 @@ export function createCommunityArcade(onPlay) {
       const description = document.createElement('span');
       description.textContent = game.description;
       link.append(label, title, description);
-      link.addEventListener('click', () => onPlay('community:' + game.slug));
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        onPlay('community:' + game.slug, {
+          name: game.name,
+          fallbackUrl: link.href,
+          url: game.category === 'js13k' ? 'https://play.js13kgames.com/' + game.path + '/' : link.href
+        });
+      });
       return link;
     });
     grid.replaceChildren(...cards);

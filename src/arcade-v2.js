@@ -1,3 +1,4 @@
+import { createRadarCabinet } from './radar-cabinet.js';
 import { createCommunityArcade } from './community-arcade.js';
 
 // Local profile and synthesized, opt-in arcade audio. No network required.
@@ -24,6 +25,8 @@ function tone(kind) {
 }
 export function initArcadeV2() {
   const editions = [['snake','Snake','Arcade','▦'],['breakout','Brick breaker','Arcade','▤'],['memory','Memory','Puzzle','◈'],['lights-out','Lights Out','Logic','✳'],['mini-sudoku','Mini Sudoku','Logic','▥'],['slide-15','Slide 15','Puzzle','▧'],['minesweeper','Minesweeper','Logic','✦'],['sokoban','Warehouse','Puzzle','▣']];
+  const { cabinet, selectCommunity } = createRadarCabinet(editions, tone);
+  document.querySelector('.ott-hero').before(cabinet);
   const section = document.createElement('section'); section.className = 'new-arcade';
   const heading = document.createElement('h2'); heading.textContent = 'The classics collection'; section.append(heading);
   const grid = document.createElement('div'); grid.className = 'new-arcade-grid'; section.append(grid);
@@ -35,7 +38,8 @@ export function initArcadeV2() {
     a.append(art,label,genre); a.addEventListener('click',()=>{ profile.visits[slug]=(profile.visits[slug]||0)+1; save(); tone('play'); }); grid.append(a);
   }
   document.querySelector('.ott-rows').append(section);
-  const community = createCommunityArcade(slug => {
+  const community = createCommunityArcade((slug, game) => {
+    selectCommunity(game);
     profile.visits[slug] = (profile.visits[slug] || 0) + 1;
     save();
     tone('play');
