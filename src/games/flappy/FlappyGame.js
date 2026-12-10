@@ -82,8 +82,8 @@ export class FlappyGame {
 
     // Fill entire canvas with sky gradient (covers letterbox areas outside game rect)
     const skyGrad = ctx.createLinearGradient(0, 0, 0, H);
-    skyGrad.addColorStop(0, '#5BA3D9');
-    skyGrad.addColorStop(1, '#A8D8F0');
+    skyGrad.addColorStop(0, '#172342');
+    skyGrad.addColorStop(1, '#d77585');
     ctx.fillStyle = skyGrad;
     ctx.fillRect(0, 0, W, H);
 
@@ -102,13 +102,15 @@ export class FlappyGame {
   _drawBackground(ctx) {
     // Sky gradient
     const grad = ctx.createLinearGradient(0, 0, 0, CANVAS_H);
-    grad.addColorStop(0,   '#5BA3D9');
-    grad.addColorStop(1,   '#A8D8F0');
+    grad.addColorStop(0,   '#172342');
+    grad.addColorStop(1,   '#d77585');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+    ctx.fillStyle = '#ffd2a0'; ctx.beginPath(); ctx.arc(630,145,67,0,Math.PI*2); ctx.fill();
+    for(let i=0;i<18;i++){const x=((i*55-this._t*9)%990+990)%990-55; const h=55+(i*73%125); ctx.fillStyle='#263450'; ctx.fillRect(x,CANVAS_H-GROUND_H-h,48,h); ctx.fillStyle='#edbd7b'; for(let y=12;y<h-10;y+=20)ctx.fillRect(x+10,CANVAS_H-GROUND_H-h+y,3,6);}
 
     // Drifting clouds
-    ctx.fillStyle = 'rgba(255,255,255,0.82)';
+    ctx.fillStyle = 'rgba(255,218,205,0.32)';
     const speed = 18; // px/s
     CLOUDS.forEach(c => {
       const x = ((c.x - this._t * speed) % (CANVAS_W + 150) + CANVAS_W + 150) % (CANVAS_W + 150) - 150;
@@ -129,10 +131,10 @@ export class FlappyGame {
 
       // ── Top pipe ──────────────────────────────────────────
       // Body
-      ctx.fillStyle = '#4CAF50';
+      ctx.fillStyle = '#176b70';
       ctx.fillRect(x, 0, PIPE_W, topH - 14);
       // Cap (slightly wider, darker)
-      ctx.fillStyle = '#388E3C';
+      ctx.fillStyle = '#51d1bd';
       ctx.fillRect(x - 4, topH - 14, PIPE_W + 8, 14);
       // Shine
       ctx.fillStyle = 'rgba(255,255,255,0.15)';
@@ -140,10 +142,10 @@ export class FlappyGame {
 
       // ── Bottom pipe ───────────────────────────────────────
       // Cap first (at top of bottom pipe)
-      ctx.fillStyle = '#388E3C';
+      ctx.fillStyle = '#51d1bd';
       ctx.fillRect(x - 4, botY, PIPE_W + 8, 14);
       // Body
-      ctx.fillStyle = '#4CAF50';
+      ctx.fillStyle = '#176b70';
       ctx.fillRect(x, botY + 14, PIPE_W, botH);
       // Shine
       ctx.fillStyle = 'rgba(255,255,255,0.15)';

@@ -3,7 +3,7 @@ import { Ghost } from './Ghost.js';
 import { PacmanAudio } from './Audio.js';
 
 const THEMES = {
-  classic:    { bg: '#000011', wallFill: '#001a4d', wallGlow: '#00aaff', door: '#ff69b4', pellet: '#ddd',    powerGlow: '#FFD700', pacman: '#FFD700' },
+  classic:    { bg: '#101323', wallFill: '#182941', wallGlow: '#60c7f2', door: '#ff8bb6', pellet: '#f2e8d0', powerGlow: '#c5ff54', pacman: '#FFD700' },
   neon:       { bg: '#0a000f', wallFill: '#1a0035', wallGlow: '#bf00ff', door: '#ff00aa', pellet: '#ff80ff', powerGlow: '#ff00ff', pacman: '#00ffdd' },
   fire:       { bg: '#0f0000', wallFill: '#2d0800', wallGlow: '#ff4500', door: '#ff8800', pellet: '#ffaa55', powerGlow: '#ff0000', pacman: '#ff9900' },
 };

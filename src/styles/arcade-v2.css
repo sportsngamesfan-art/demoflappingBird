@@ -1,0 +1,38 @@
+#screen-home { --yellow:#c5ff54; background:#101319; color:#f6f4eb; }
+#screen-home #home-bg-canvas { opacity:.14; }
+#screen-home .ott-topbar { background:#12161c; border-bottom:1px solid #343b46; flex-wrap:wrap; }
+#screen-home .ott-topbar__logo { font:900 1.15rem system-ui; letter-spacing:-.04em; color:#fff; }
+.arcade-accent { color:#c5ff54; }
+.arcade-id { font:600 .68rem monospace; letter-spacing:.04em; color:#aeb9c7; }
+.arcade-sound { background:#222a34; color:#fff; border:1px solid #495768; border-radius:8px; padding:8px 12px; font:600 .75rem system-ui; }
+#screen-home .ott-topbar__center { display:flex; gap:9px; align-items:center; }
+#screen-home .ott-hero { min-height:300px; border:1px solid #414953; border-radius:20px; background:#17202b url('/arcade-machine.webp') center right / cover no-repeat; }
+#screen-home .ott-hero__bg { display:none; }
+#screen-home .ott-hero__overlay { background:linear-gradient(90deg,#101319 5%,#101319dd 34%,transparent 90%); }
+#screen-home .ott-hero__title { font:900 clamp(2rem,6vw,4rem)/1 system-ui; letter-spacing:-.07em; color:#fff; }
+#screen-home .ott-row__title { font:700 1.15rem system-ui; color:#f5f4ed; }
+#screen-home .ott-card { border:1px solid #414953; border-radius:14px; background:#202731; position:relative; }
+#screen-home .ott-card__art { background:linear-gradient(145deg,#35485d,#171e2a); }
+#screen-home .ott-card[data-tag=SOLO] .ott-card__art { background:linear-gradient(145deg,#235d66,#12272c); }
+#screen-home .ott-card[data-tag=LOCAL] .ott-card__art { background:linear-gradient(145deg,#634c82,#251d36); }
+#screen-home .ott-card__title { font:700 .95rem system-ui; }
+.arcade-favorite { position:absolute; right:9px; top:9px; z-index:5; background:#12161ddd; color:#c5ff54; border:1px solid #5b6674; border-radius:50%; width:34px; height:34px; font-size:20px; }
+#screen-home [hidden] { display:none!important; }
+@media(max-width:600px) { #screen-home .ott-hero { min-height:245px; background-position:65% center; } #screen-home .ott-topbar__center { order:3; width:100%; justify-content:space-between; } }
+@media(prefers-reduced-motion:reduce) { #screen-home *,#screen-home *::after { animation:none!important; transition:none!important; } }
+.new-arcade { padding:20px 0 32px; }
+.new-arcade h2 { font:800 1.5rem system-ui; margin:0 0 14px; letter-spacing:-.04em; }
+.new-arcade-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(138px,1fr)); gap:12px; }
+.new-arcade-tile { display:flex; flex-direction:column; gap:8px; padding:14px; border:1px solid #384657; border-radius:15px; color:#fff; text-decoration:none; background:#202832; }
+.new-arcade-tile:hover,.new-arcade-tile:focus-visible { border-color:#c5ff54; }
+.tile-symbol { display:grid; place-items:center; min-height:100px; font:900 4rem system-ui; background:radial-gradient(ellipse at 30% 20%,#49795e,#1a2d32); border-radius:8px; color:#c5ff54; }
+.new-arcade-tile[data-kind=Logic] .tile-symbol { background:linear-gradient(135deg,#464068,#242c42); color:#e7beff; }
+.new-arcade-tile small { color:#aeb9c7; font:600 .65rem monospace; }
+body { background:#101319; font-family:system-ui,sans-serif; }
+.screen:not(#screen-home) .card { background:#1c2530; border:1px solid #425261; box-shadow:0 18px 55px #0005; backdrop-filter:none; }
+.screen:not(#screen-home) .btn { border-radius:10px; }
+.screen:not(#screen-home) canvas { border-radius:12px; }
+.reaction-arena { border:2px solid #61748b; border-radius:24px; box-shadow:inset 0 0 60px #0003; }
+.reaction-arena.waiting { background:radial-gradient(ellipse,#344357,#1a2332); }
+.reaction-arena.go { background:radial-gradient(ellipse,#31855d,#19553b); }
+.reaction-arena.result { background:radial-gradient(ellipse,#376689,#223955); }

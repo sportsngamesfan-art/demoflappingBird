@@ -1,4 +1,5 @@
 import { FlappyGame } from './games/flappy/FlappyGame.js';
+import { initArcadeV2 } from './arcade-v2.js';
 import { supabase, showScreen, genCode, hexColor, PLAYER_COLORS, RANK_MEDALS, submitScore } from './core/shared.js';
 import { initReactionTap } from './games/reaction-tap/reaction-tap.js';
 import { initShooter } from './games/shooter/shooter.js';
@@ -531,7 +532,7 @@ function applyHeroSlide(idx) {
   setTimeout(() => {
     document.getElementById('hero-title').textContent   = slide.title;
     document.getElementById('hero-tagline').textContent = slide.tagline;
-    document.getElementById('hero-meta').textContent    = `👥 ${slide.players} playing now`;
+    document.getElementById('hero-meta').textContent    = 'ARCADE COLLECTION / 2026';
     const tagEl = document.getElementById('hero-tag');
     tagEl.textContent = slide.tag;
     tagEl.className   = `ott-hero__tag ${slide.tagClass}`;
@@ -790,8 +791,10 @@ initShooter(myId);
 initPacman();
 initChess();
 initHomeBg();
-startTicker();
-startLiveMatchWidget();
+// No simulated player activity or fake live matches in the arcade.
+document.querySelector('.ott-ticker')?.setAttribute('hidden', '');
+document.getElementById('chat-fab')?.setAttribute('hidden', '');
+initArcadeV2();
 startHeroRotation();
 initChat();
 

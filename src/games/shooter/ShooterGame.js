@@ -77,8 +77,9 @@ export class ShooterGame {
 
     // Sky
     const sky = ctx.createLinearGradient(0, this.gy(0), 0, this.gy(GAME_H));
-    sky.addColorStop(0, '#0d0b2e');
-    sky.addColorStop(1, '#1e1a5e');
+    sky.addColorStop(0, '#090f24');
+    sky.addColorStop(.55, '#263e67');
+    sky.addColorStop(1, '#a64c67');
     ctx.fillStyle = sky;
     ctx.fillRect(this.offX, this.gy(0), this.gs(GAME_W), this.gs(GAME_H));
 
@@ -92,7 +93,7 @@ export class ShooterGame {
     });
 
     // Mountains (parallax 0.12)
-    ctx.fillStyle = '#16134a';
+    ctx.fillStyle = '#202d49';
     for (let i = 0; i < 7; i++) {
       const mx = ((i * 140 - cam * 0.12) % (GAME_W + 140) + GAME_W + 140) % (GAME_W + 140) - 140;
       const mh = 70 + (i % 3) * 45;
