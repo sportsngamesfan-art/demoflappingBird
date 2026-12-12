@@ -166,11 +166,13 @@ export function createRadarCabinet(editions, playSound, recordPlay) {
   return {
     cabinet,
     selectGame(name) {
+      cabinet.hidden = false;
       choose(games.find(game => game.name === name));
       cabinet.scrollIntoView({ block: 'start' });
       cabinet.querySelector('[data-action=start]').focus({ preventScroll: true });
     },
     selectCommunity(game) {
+      cabinet.hidden = false;
       communityGame = game;
       choose(game);
       cabinet.scrollIntoView({ block: 'start' });

@@ -222,3 +222,37 @@ body { background:#101319; font-family:system-ui,sans-serif; }
 
 .radar-cabinet.native-controls .radar-deck { display:none; }
 .radar-cabinet.native-controls .radar-game iframe { height:max(240px,calc(100dvh - 110px - env(safe-area-inset-bottom))); }
+
+/* Arcade library: featured games lead, cabinet opens on selection. */
+#screen-home { background:#11131a; color:#f5f3ed; --yellow:#f9c868; }
+#screen-home #home-bg-canvas { display:none; }
+#screen-home .ott-topbar { background:#11131a; border-bottom:1px solid #303442; box-shadow:none; }
+#screen-home .ott-topbar__logo { text-shadow:none; }
+#screen-home .ott-topbar__center { width:auto; order:initial; }
+#screen-home .ott-topbar__actions { display:none; }
+#screen-home .ott-scroll-body { width:100%; max-width:1120px; margin-inline:auto; }
+#screen-home .ott-rows { padding-top:8px; }
+.arcade-dashboard { max-width:none; padding:clamp(14px,3vw,30px); }
+.arcade-dashboard header { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
+.arcade-dashboard h1 { font-size:clamp(1.55rem,5vw,2.75rem); letter-spacing:-.045em; }
+.arcade-dashboard [data-browse] { min-height:44px; border:1px solid #414657; background:#1b1e28; color:#f9c868; padding:0 10px; font:600 .85rem system-ui; }
+.arcade-dashboard h2 { color:#e3e5ef; font:700 .875rem system-ui; }
+.arcade-dashboard section { margin:0 0 16px; }
+.arcade-dashboard section>div { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+.arcade-dashboard article { position:relative; display:block; min-width:0; border:1px solid #363a49; border-radius:8px; background:#1a1d27; overflow:hidden; }
+.arcade-dashboard article button:first-child { display:grid; gap:8px; width:100%; background:transparent; padding:0 0 5px; color:#f7f4ee; }
+.arcade-dashboard article button:first-child span:last-child { padding:0 8px; font-size:.9rem; }
+.arcade-dashboard article button[aria-pressed] { position:absolute; right:4px; top:4px; width:44px; border-radius:6px; background:#10131eea; }
+.dashboard-game-art { display:grid; place-items:center; min-height:65px; background:#263653; color:#a5c8ff; font:700 2.7rem monospace; text-shadow:3px 3px #121b29; }
+[data-game=police-chase-dx] .dashboard-game-art { background:#552d45; color:#ffd084; }
+[data-game=reaction-duel] .dashboard-game-art { background:#372c59; color:#dfc8ff; }
+[data-game=parking-master] .dashboard-game-art { background:#29453e; color:#b3f4cd; }
+.arcade-dashboard small { display:block; color:#bcc2d0; }
+#screen-home .arcade-bottom { background:#171923; border-color:#343846; }
+#screen-home .arcade-bottom button[aria-current=page] { color:#ffcf78; box-shadow:inset 0 2px #f9c868; }
+#screen-home[data-arcade-view=home] .community-arcade { display:none; }
+#screen-home[data-arcade-view=games] .community-arcade { order:-1; }
+#screen-home .community-arcade { padding-inline:clamp(12px,3vw,28px); }
+#screen-home .library-game { background:#191d27; border-radius:6px; }
+#screen-home :is(button,a,input,select):focus-visible { outline:2px solid #ffcf78; outline-offset:2px; }
+@media(min-width:700px) { .arcade-dashboard section>div { grid-template-columns:repeat(4,minmax(0,1fr)); } .dashboard-game-art { min-height:96px; } }

@@ -4,13 +4,14 @@ export function installDiscovery({ profile, save, games, cabinet, catalog, selec
   const dashboard = document.createElement('section');
   dashboard.className = 'arcade-dashboard';
   dashboard.innerHTML = `
-    <header><h1>Social Games</h1><p>Pick a game and play.</p></header>
+    <header><h1>Pick your game.</h1><button type="button" data-browse>Browse all games →</button></header>
     <section data-row="continue"><h2>Continue playing</h2><div></div></section>
     <section data-row="featured"><h2>Featured</h2><div></div></section>
     <section data-row="popular"><h2>Popular on this device</h2><div></div></section>
     <section data-row="recent"><h2>Recently played</h2><div></div></section>
     <section data-row="favorites"><h2>Favourites</h2><div></div></section>`;
   scroll.prepend(dashboard);
+  dashboard.querySelector('[data-browse]').onclick = () => show('Games');
   const info = document.createElement('section');
   info.className = 'arcade-info';
   info.hidden = true;
@@ -30,7 +31,7 @@ export function installDiscovery({ profile, save, games, cabinet, catalog, selec
   home.append(nav);
   const rows = home.querySelector('.ott-rows');
   const hero = home.querySelector('.ott-hero');
-  const list = new Map(games.map(([id, name, genre]) => [id, { name, genre }]));
+  const list = new Map(games.map(([id, name, genre, symbol]) => [id, { name, genre, symbol }]));
   function fill(key, ids) {
     const section = dashboard.querySelector(`[data-row=${key}]`);
     const grid = section.querySelector('div');
@@ -39,7 +40,14 @@ export function installDiscovery({ profile, save, games, cabinet, catalog, selec
       const game = list.get(id);
       const card = document.createElement('article');
       const title = document.createElement('button');
-      title.textContent = game.name;
+      card.dataset.game = id;
+      const art = document.createElement('span');
+      art.className = 'dashboard-game-art';
+      art.setAttribute('aria-hidden', 'true');
+      art.textContent = game.symbol;
+      const name = document.createElement('span');
+      name.textContent = game.name;
+      title.append(art, name);
       title.onclick = () => selectGame(game.name);
       const favorite = document.createElement('button');
       const saved = profile.favorites.includes(id);
@@ -79,7 +87,7 @@ export function installDiscovery({ profile, save, games, cabinet, catalog, selec
       else button.removeAttribute('aria-current');
     });
     dashboard.hidden = name !== 'Home';
-    cabinet.hidden = !browsing;
+    cabinet.hidden = true;
     hero.hidden = true;
     rows.hidden = !browsing;
     info.hidden = browsing;
@@ -94,7 +102,7 @@ export function installDiscovery({ profile, save, games, cabinet, catalog, selec
       }[name];
       info.replaceChildren(heading, subtitle);
       if (name === 'Friends') {
-        for (const [id, label] of [['qa-create', 'Create room'], ['qa-join', 'Join room']]) {
+        for (const [id, label] of [['qa-create', 'Create room'], ['qa-join', 'Join room'], ['qa-quickmatch', 'Quick match']]) {
           const action = document.createElement('button');
           action.className = 'btn btn-secondary';
           action.textContent = label;
@@ -110,8 +118,9 @@ export function installDiscovery({ profile, save, games, cabinet, catalog, selec
         info.append(record);
       }
     }
-    if (name === 'Games') catalog.scrollIntoView({ block: 'start' });
-    else scroll.scrollTop = 0;
+    home.dataset.arcadeView = name.toLowerCase();
+    scroll.scrollTop = 0;
+    if (name === 'Games') catalog.querySelector('input').focus({ preventScroll: true });
   }
   refresh();
   show('Home');
